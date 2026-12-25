@@ -1,0 +1,58 @@
+name: dev
+description:
+  zh: 开发环境：显示隐藏文件、长路径、开发者模式、常用工具 winget 安装
+  en: Dev setup - hidden files, long paths, developer mode, common tools via winget
+tweaks:
+  - id: show-file-extensions
+    kind: registry
+    risk: low
+    description: {zh: 显示文件扩展名, en: Show file extensions}
+    hive: HKCU
+    path: Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced
+    name: HideFileExt
+    value_type: dword
+    value: "0"
+  - id: show-hidden-files
+    kind: registry
+    risk: low
+    description: {zh: 显示隐藏文件, en: Show hidden files}
+    hive: HKCU
+    path: Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced
+    name: Hidden
+    value_type: dword
+    value: "1"
+  - id: enable-long-paths
+    kind: registry
+    risk: medium
+    requires_admin: true
+    description: {zh: 启用 Win32 长路径, en: Enable Win32 long paths}
+    hive: HKLM
+    path: SYSTEM\CurrentControlSet\Control\FileSystem
+    name: LongPathsEnabled
+    value_type: dword
+    value: "1"
+  - id: developer-mode
+    kind: registry
+    risk: medium
+    requires_admin: true
+    description: {zh: 开启开发者模式, en: Enable developer mode}
+    hive: HKLM
+    path: SOFTWARE\Microsoft\Windows\CurrentVersion\AppModelUnlock
+    name: AllowDevelopmentWithoutDevLicense
+    value_type: dword
+    value: "1"
+  - id: install-git
+    kind: winget
+    risk: low
+    description: {zh: 安装 Git, en: Install Git}
+    package: Git.Git
+  - id: install-vscode
+    kind: winget
+    risk: low
+    description: {zh: 安装 Visual Studio Code, en: Install Visual Studio Code}
+    package: Microsoft.VisualStudioCode
+  - id: install-windows-terminal
+    kind: winget
+    risk: low
+    description: {zh: 安装 Windows Terminal, en: Install Windows Terminal}
+    package: Microsoft.WindowsTerminal
