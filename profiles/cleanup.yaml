@@ -1,0 +1,35 @@
+name: cleanup
+description:
+  zh: 清理预装：卸载常见预装 UWP、关消费者功能推送（Appx 卸载回滚可能需去商店重装）
+  en: Cleanup - remove common preinstalled UWP apps, disable consumer features
+tweaks:
+  - id: disable-consumer-features
+    kind: registry
+    risk: low
+    requires_admin: true
+    description: {zh: 关闭消费者功能（自动装推广应用）, en: Disable Windows consumer features}
+    hive: HKLM
+    path: SOFTWARE\Policies\Microsoft\Windows\CloudContent
+    name: DisableWindowsConsumerFeatures
+    value_type: dword
+    value: "1"
+  - id: remove-clipchamp
+    kind: appx
+    risk: medium
+    description: {zh: 卸载 Clipchamp, en: Remove Clipchamp}
+    appx: Microsoft.Clipchamp
+  - id: remove-bing-news
+    kind: appx
+    risk: medium
+    description: {zh: 卸载 Microsoft News, en: Remove Microsoft News}
+    appx: Microsoft.BingNews
+  - id: remove-get-help
+    kind: appx
+    risk: medium
+    description: {zh: 卸载「获取帮助」, en: Remove Get Help}
+    appx: Microsoft.GetHelp
+  - id: remove-feedback-hub
+    kind: appx
+    risk: medium
+    description: {zh: 卸载反馈中心, en: Remove Feedback Hub}
+    appx: Microsoft.WindowsFeedbackHub
