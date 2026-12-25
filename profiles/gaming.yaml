@@ -1,0 +1,38 @@
+name: gaming
+description:
+  zh: 游戏：游戏模式、高性能电源、关鼠标加速
+  en: Gaming - game mode, high performance power, mouse acceleration off
+tweaks:
+  - id: enable-game-mode
+    kind: registry
+    risk: low
+    description: {zh: 开启游戏模式, en: Enable Game Mode}
+    hive: HKCU
+    path: Software\Microsoft\GameBar
+    name: AutoGameModeEnabled
+    value_type: dword
+    value: "1"
+  - id: allow-auto-game-mode
+    kind: registry
+    risk: low
+    description: {zh: 允许自动进入游戏模式, en: Allow auto Game Mode}
+    hive: HKCU
+    path: Software\Microsoft\GameBar
+    name: AllowAutoGameMode
+    value_type: dword
+    value: "1"
+  - id: disable-mouse-accel
+    kind: registry
+    risk: low
+    description: {zh: 关闭鼠标指针加速（MouseSpeed=0）, en: Disable mouse acceleration}
+    hive: HKCU
+    path: Control Panel\Mouse
+    name: MouseSpeed
+    value_type: string
+    value: "0"
+  - id: high-performance-power
+    kind: power
+    risk: low
+    requires_admin: true
+    description: {zh: 电源方案切到高性能, en: High performance power scheme}
+    scheme: high-performance
