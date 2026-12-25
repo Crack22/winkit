@@ -1,0 +1,61 @@
+name: minimal
+description:
+  zh: 隐私与无广告：关广告 ID、关开始菜单联网搜索、遥测降到基本
+  en: Privacy and no ads - advertising ID off, web search off, telemetry to basic
+tweaks:
+  - id: disable-advertising-id
+    kind: registry
+    risk: low
+    description: {zh: 关闭广告 ID, en: Disable advertising ID}
+    hive: HKCU
+    path: Software\Microsoft\Windows\CurrentVersion\AdvertisingInfo
+    name: Enabled
+    value_type: dword
+    value: "0"
+  - id: disable-tailored-experiences
+    kind: registry
+    risk: low
+    description: {zh: 关闭个性化提示与建议, en: Disable tailored experiences}
+    hive: HKCU
+    path: Software\Microsoft\Windows\CurrentVersion\Privacy
+    name: TailoredExperiencesWithDiagnosticsDataEnabled
+    value_type: dword
+    value: "0"
+  - id: disable-start-web-search
+    kind: registry
+    risk: low
+    description: {zh: 开始菜单搜索不联网, en: Disable web search in Start}
+    hive: HKCU
+    path: Software\Microsoft\Windows\CurrentVersion\Search
+    name: BingSearchEnabled
+    value_type: dword
+    value: "0"
+  - id: show-file-extensions
+    kind: registry
+    risk: low
+    description: {zh: 显示文件扩展名, en: Show file extensions}
+    hive: HKCU
+    path: Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced
+    name: HideFileExt
+    value_type: dword
+    value: "0"
+  - id: telemetry-basic
+    kind: telemetry
+    risk: medium
+    requires_admin: true
+    description: {zh: 遥测等级降到基本（1）, en: Telemetry level to basic (1)}
+    level: 1
+  - id: disable-diagtrack
+    kind: service
+    risk: medium
+    requires_admin: true
+    description: {zh: 禁用 DiagTrack 诊断跟踪服务启动, en: Disable DiagTrack service startup}
+    service: DiagTrack
+    start_type: disabled
+  - id: disable-ceip-task
+    kind: schtask
+    risk: low
+    requires_admin: true
+    description: {zh: 禁用客户体验改善计划任务, en: Disable CEIP consolidator task}
+    task: \Microsoft\Windows\Customer Experience Improvement Program\Consolidator
+    action: disable
