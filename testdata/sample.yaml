@@ -1,0 +1,19 @@
+name: sample
+description:
+  zh: 示例 profile
+  en: Sample profile
+tweaks:
+  - id: show-extensions
+    kind: registry
+    risk: low
+    description: {zh: 显示文件扩展名, en: Show file extensions}
+    hive: HKCU
+    path: Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced
+    name: HideFileExt
+    value_type: dword
+    value: "0"
+  - id: telemetry-basic
+    kind: telemetry
+    risk: medium
+    description: {zh: 遥测降到基本, en: Telemetry to basic}
+    level: 1
