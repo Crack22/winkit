@@ -1,0 +1,47 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  linux:
+    name: vet/test + 交叉编译 (ubuntu)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.22"
+      - run: go vet ./...
+      - run: go test ./...
+      - name: 交叉编译 windows amd64/arm64
+        run: |
+          GOOS=windows GOARCH=amd64 go build -trimpath -ldflags="-s -w" -o dist/winkit-windows-amd64.exe ./cmd/winkit
+          GOOS=windows GOARCH=arm64 go build -trimpath -ldflags="-s -w" -o dist/winkit-windows-arm64.exe ./cmd/winkit
+          ls -la dist/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: winkit-windows
+          path: dist/
+
+  windows:
+    name: Windows 冒烟 (HKCU 测试键)
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.22"
+      - run: go vet ./...
+      - run: go test ./...
+      - run: go build -trimpath -o winkit.exe ./cmd/winkit
+      - name: dry-run 内置 profile（无副作用）
+        run: .\winkit.exe apply profiles/minimal.yaml --dry-run
+      - name: HKCU 测试键 apply -> revert 断言还原
+        shell: pwsh
+        run: ./scripts/smoke.ps1 -Exe .\winkit.exe
